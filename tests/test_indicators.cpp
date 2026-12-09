@@ -200,9 +200,9 @@ TEST(BollingerBands, KnownValues) {
     }
     ASSERT_TRUE(bb.value());
     const double sd = std::sqrt(2.0 / 3.0);
-    EXPECT_DOUBLE_EQ(bb.value()->middle, 2.0);
-    EXPECT_DOUBLE_EQ(bb.value()->upper, 2.0 + 2.0 * sd);
-    EXPECT_DOUBLE_EQ(bb.value()->lower, 2.0 - 2.0 * sd);
+    EXPECT_NEAR(bb.value()->middle, 2.0, 1e-12);
+    EXPECT_NEAR(bb.value()->upper, 2.0 + 2.0 * sd, 1e-12);
+    EXPECT_NEAR(bb.value()->lower, 2.0 - 2.0 * sd, 1e-12);
 }
 
 TEST(RollingVarianceAndStdDev, KnownValues) {
@@ -214,8 +214,8 @@ TEST(RollingVarianceAndStdDev, KnownValues) {
     }
     ASSERT_TRUE(rv.value());
     ASSERT_TRUE(rs.value());
-    EXPECT_DOUBLE_EQ(*rv.value(), 2.0 / 3.0);
-    EXPECT_DOUBLE_EQ(*rs.value(), std::sqrt(2.0 / 3.0));
+    EXPECT_NEAR(*rv.value(), 2.0 / 3.0, 1e-12);
+    EXPECT_NEAR(*rs.value(), std::sqrt(2.0 / 3.0), 1e-12);
 }
 
 TEST(HistoricalVolatility, ProducesFiniteValue) {

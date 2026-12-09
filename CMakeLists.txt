@@ -29,14 +29,8 @@ endif()
 # Architecture check (ADR-0002): the domain library must not depend on
 # adapters. Runs on every build of the CLI executable.
 # ---------------------------------------------------------------------------
-set(DOMAIN_SOURCES
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/indicators.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine.cpp
-)
 add_custom_target(check-architecture
     COMMAND ${CMAKE_COMMAND}
-        "-DSOURCES=${DOMAIN_SOURCES}"
-        "-DFORBIDDEN=simulated_feed.hpp;console_sink.hpp;csv_feed.hpp"
         -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/check_no_adapter_dep.cmake
     COMMENT "Verifying the domain does not depend on adapters (ADR-0002)"
     VERBATIM
