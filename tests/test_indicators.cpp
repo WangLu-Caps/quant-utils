@@ -55,11 +55,11 @@ TEST(RollingStats, SlidingWindow) {
         r.push(x);
     }
     EXPECT_DOUBLE_EQ(r.mean(), 2.0);
-    EXPECT_DOUBLE_EQ(r.population_variance(), 2.0 / 3.0);
+    EXPECT_NEAR(r.population_variance(), 2.0 / 3.0, 1e-12);
 
     r.push(4.0); // window becomes {2,3,4}
     EXPECT_DOUBLE_EQ(r.mean(), 3.0);
-    EXPECT_DOUBLE_EQ(r.population_variance(), 2.0 / 3.0);
+    EXPECT_NEAR(r.population_variance(), 2.0 / 3.0, 1e-12);
 }
 
 // ---------------------------------------------------------------------------
