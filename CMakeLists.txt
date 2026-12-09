@@ -19,10 +19,21 @@ add_library(quant
 )
 target_include_directories(quant PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
+# Adapters live in a separate library (ADR-0002: the domain != adapters).
+add_library(quant_adapters
+    src/simulated_feed.cpp
+    src/csv_feed.cpp
+    src/console_sink.cpp
+)
+target_include_directories(quant_adapters PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_link_libraries(quant_adapters PUBLIC quant)
+
 if(MSVC)
     target_compile_options(quant PRIVATE /W4)
+    target_compile_options(quant_adapters PRIVATE /W4)
 else()
     target_compile_options(quant PRIVATE -Wall -Wextra)
+    target_compile_options(quant_adapters PRIVATE -Wall -Wextra)
 endif()
 
 # ---------------------------------------------------------------------------
@@ -40,13 +51,8 @@ add_custom_target(check-architecture
 # CLI executable: adapters + composition root. The only place where concrete
 # adapters are named.
 # ---------------------------------------------------------------------------
-add_executable(quant_cli
-    apps/main.cpp
-    src/simulated_feed.cpp
-    src/csv_feed.cpp
-    src/console_sink.cpp
-)
-target_link_libraries(quant_cli PRIVATE quant)
+add_executable(quant_cli apps/main.cpp)
+target_link_libraries(quant_cli PRIVATE quant quant_adapters)
 add_dependencies(quant_cli check-architecture)
 
 # ---------------------------------------------------------------------------
