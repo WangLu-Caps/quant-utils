@@ -51,7 +51,7 @@ Two separately deployable/buildable parts:
 
 - **`libquant`** — the domain: indicator math, rolling statistics, the engine,
   and the two ports (`PriceFeed`, `IndicatorSink`). No adapters.
-- **`quant_cli`** — the executable: the two adapters (`SimulatedFeed`,
+- **`quant_cli`** — the executable: the adapters (`SimulatedFeed`, `CsvFeed`,
   `ConsoleSink`) and the composition root (`main.cpp`).
 
 ## L3 — Components (of `quant_cli`)
@@ -61,6 +61,7 @@ flowchart LR
     subgraph quant_cli
         Main["main.cpp<br/>composition root"]:::root
         SimFeed["SimulatedFeed"]:::adapter
+        CsvF["CsvFeed"]:::adapter
         ConSink["ConsoleSink"]:::adapter
     end
     subgraph libquant
@@ -70,9 +71,11 @@ flowchart LR
     end
 
     Main -->|"owns"| SimFeed
+    Main -->|"owns"| CsvF
     Main -->|"owns"| ConSink
     Main -->|"feeds bars"| Engine
     SimFeed -.->|"implements"| Feed
+    CsvF -.->|"implements"| Feed
     ConSink -.->|"implements"| Sink
     Engine -->|"depends on (abstract)"| Feed
     Engine -->|"depends on (abstract)"| Sink
@@ -85,7 +88,7 @@ flowchart LR
 
 The dependency rule: solid arrows are runtime calls; dotted arrows are
 "implements". The domain (`IndicatorEngine`) knows only the two **ports**
-(interfaces); it never names `SimulatedFeed` or `ConsoleSink`. Only
+(interfaces); it never names `SimulatedFeed`, `CsvFeed` or `ConsoleSink`. Only
 `main.cpp` — the composition root — knows the concrete adapters
 (ADR-0002). A CMake target `check-architecture` verifies this at build time.
 

@@ -63,6 +63,9 @@ cmake --build build -j
 
 # run the engine over 500 simulated bars (prints CSV to stdout)
 ./build/quant_cli 500
+
+# or read bars from a CSV file (timestamp,open,high,low,close,volume)
+./build/quant_cli --csv path/to/bars.csv
 ```
 
 ## Tests

@@ -36,7 +36,7 @@ set(DOMAIN_SOURCES
 add_custom_target(check-architecture
     COMMAND ${CMAKE_COMMAND}
         "-DSOURCES=${DOMAIN_SOURCES}"
-        "-DFORBIDDEN=simulated_feed.hpp;console_sink.hpp"
+        "-DFORBIDDEN=simulated_feed.hpp;console_sink.hpp;csv_feed.hpp"
         -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/check_no_adapter_dep.cmake
     COMMENT "Verifying the domain does not depend on adapters (ADR-0002)"
     VERBATIM
@@ -49,6 +49,7 @@ add_custom_target(check-architecture
 add_executable(quant_cli
     apps/main.cpp
     src/simulated_feed.cpp
+    src/csv_feed.cpp
     src/console_sink.cpp
 )
 target_link_libraries(quant_cli PRIVATE quant)

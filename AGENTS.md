@@ -16,9 +16,9 @@ project rather than a large feature set.
 
 - `include/quant/` — public headers: domain (`indicators`, `engine`, `welford`,
   `types`, `ring_buffer`), ports (`feed`, `sink`), adapters (`simulated_feed`,
-  `console_sink`).
+  `csv_feed`, `console_sink`).
 - `src/` — implementation: `indicators.cpp`, `engine.cpp`, `simulated_feed.cpp`,
-  `console_sink.cpp`.
+  `csv_feed.cpp`, `console_sink.cpp`.
 - `apps/main.cpp` — composition root (the only place concrete adapters are named).
 - `tests/` — unit tests (GoogleTest).
 - `benchmark/` — benchmarks (Google Benchmark).

@@ -1,3 +1,4 @@
+#include "quant/csv_feed.hpp"
 #include "quant/engine.hpp"
 #include "quant/indicators.hpp"
 #include "quant/welford.hpp"
@@ -5,6 +6,8 @@
 #include <gtest/gtest.h>
 
 #include <cmath>
+#include <cstdio>
+#include <fstream>
 #include <optional>
 
 namespace {
@@ -297,4 +300,30 @@ TEST(IndicatorEngine, AllIndicatorsWarmUp) {
     EXPECT_TRUE(engine.vwap.value());
     EXPECT_TRUE(engine.simple_returns.value());
     EXPECT_TRUE(engine.log_returns.value());
+}
+
+TEST(CsvFeed, ReadsBars) {
+    const char* path = "csv_feed_test.csv";
+    {
+        std::ofstream f(path);
+        f << "timestamp,open,high,low,close,volume\n";
+        f << "0,1.0,2.0,0.5,1.5,100\n";
+        f << "60000,1.5,2.5,1.0,2.0,200\n";
+    }
+
+    quant::CsvFeed feed(path);
+    const auto b1 = feed.next();
+    ASSERT_TRUE(b1);
+    EXPECT_EQ(b1->timestamp, 0);
+    EXPECT_DOUBLE_EQ(b1->open, 1.0);
+    EXPECT_DOUBLE_EQ(b1->close, 1.5);
+    EXPECT_EQ(b1->volume, 100);
+
+    const auto b2 = feed.next();
+    ASSERT_TRUE(b2);
+    EXPECT_DOUBLE_EQ(b2->close, 2.0);
+    EXPECT_EQ(b2->volume, 200);
+
+    EXPECT_FALSE(feed.next());  // end of file
+    std::remove(path);
 }

@@ -12,12 +12,13 @@ per bar. There is no GUI; input/output use standard streams.
 
 | ID    | Requirement | Acceptance criteria |
 |-------|-------------|---------------------|
-| FR-1  | Ingest a stream of OHLCV bars through a `PriceFeed` port. | `IndicatorEngine::on_bar()` updates all indicators from one `Bar`. |
+| FR-1  | Ingest a stream of OHLCV bars through a `PriceFeed` port (from a simulated feed or a CSV file). | `IndicatorEngine::on_bar()` updates all indicators from one `Bar`. |
 | FR-2  | Compute 20 technical indicators: SMA, EMA, WMA, RSI, MACD, Stochastic, ROC, Momentum, Williams %R, CCI, True Range, ATR, Bollinger Bands, rolling variance, rolling standard deviation, historical volatility, OBV, VWAP, simple returns, log returns. | Every indicator has a unit test with known values (see `tests/test_indicators.cpp`). |
 | FR-3  | Compute rolling variance / standard deviation in one pass (Welford-style). | `RollingStats` updates in O(1) per value; test asserts known variance. |
 | FR-4  | Emit one row of indicator values per bar through an `IndicatorSink` port. | The CLI prints a CSV header followed by one row per bar. |
 | FR-5  | Reproducible data generation. | The simulated feed uses a fixed seed; two runs with the same parameters produce identical output. |
 | FR-6  | Make "not ready" explicit. | Indicators return `std::nullopt` until enough bars have been fed (no magic NaN). |
+| FR-7  | Read bars from a CSV file (`timestamp,open,high,low,close,volume`). | `CsvFeed` parses the file; test `CsvFeed.ReadsBars`; CLI flag `--csv`. |
 
 ## 2. Non-functional (technical) requirements
 
@@ -35,6 +36,7 @@ per bar. There is no GUI; input/output use standard streams.
 | Requirement | Where implemented / verified |
 |-------------|------------------------------|
 | FR-1 | `include/quant/feed.hpp`, `src/engine.cpp` |
+| FR-7 | `include/quant/csv_feed.hpp`, `src/csv_feed.cpp`, test `CsvFeed.ReadsBars` |
 | FR-2, FR-6 | `include/quant/indicators.hpp`, `src/indicators.cpp`, `tests/test_indicators.cpp` |
 | FR-3 | `include/quant/welford.hpp`, tests `WelfordRunningStats` / `RollingStats` |
 | FR-4 | `include/quant/sink.hpp`, `apps/main.cpp` |
