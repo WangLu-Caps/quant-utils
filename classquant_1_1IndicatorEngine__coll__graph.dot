@@ -1,0 +1,69 @@
+digraph "quant::IndicatorEngine"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="LR";
+  Node1 [id="Node000001",label="quant::IndicatorEngine",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="The real-time indicator engine."];
+  Node2 -> Node1 [id="edge1_Node000001_Node000002",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">sma</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node2 [id="Node000002",label="quant::Sma",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1Sma.html",tooltip="Simple Moving Average over the last window closes."];
+  Node3 -> Node1 [id="edge2_Node000001_Node000003",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">ema</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node3 [id="Node000003",label="quant::Ema",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1Ema.html",tooltip="Exponential Moving Average with smoothing ."];
+  Node4 -> Node1 [id="edge3_Node000001_Node000004",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">wma</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node4 [id="Node000004",label="quant::Wma",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1Wma.html",tooltip="Weighted Moving Average: weights 1..n, newest observation weighted n."];
+  Node5 -> Node1 [id="edge4_Node000001_Node000005",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">rsi</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node5 [id="Node000005",label="quant::Rsi",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1Rsi.html",tooltip="Relative Strength Index (Wilder's smoothing)."];
+  Node6 -> Node1 [id="edge5_Node000001_Node000006",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">macd</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node6 [id="Node000006",label="quant::Macd",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1Macd.html",tooltip="Moving Average Convergence/Divergence with its signal line and histogram."];
+  Node7 -> Node1 [id="edge6_Node000001_Node000007",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">stoch</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node7 [id="Node000007",label="quant::StochasticOscillator",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1StochasticOscillator.html",tooltip="Stochastic oscillator: raw K and smoothed D."];
+  Node8 -> Node1 [id="edge7_Node000001_Node000008",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">roc</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node8 [id="Node000008",label="quant::Roc",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1Roc.html",tooltip="Rate of Change, in percent: 100 * (close - close[n]) / close[n]."];
+  Node9 -> Node1 [id="edge8_Node000001_Node000009",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">momentum</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node9 [id="Node000009",label="quant::Momentum",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1Momentum.html",tooltip="Momentum: close - close[n]."];
+  Node10 -> Node1 [id="edge9_Node000001_Node000010",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">williams_r</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node10 [id="Node000010",label="quant::WilliamsR",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1WilliamsR.html",tooltip="Williams R: -100 * (highest_high - close) / (highest_high - lowest_low)."];
+  Node11 -> Node1 [id="edge10_Node000001_Node000011",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">cci</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node11 [id="Node000011",label="quant::Cci",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1Cci.html",tooltip="Commodity Channel Index over the typical price (H+L+C)/3."];
+  Node12 -> Node1 [id="edge11_Node000001_Node000012",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">true_range</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node12 [id="Node000012",label="quant::TrueRange",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1TrueRange.html",tooltip="True Range of the current bar vs. the previous close."];
+  Node13 -> Node1 [id="edge12_Node000001_Node000013",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">atr</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node13 [id="Node000013",label="quant::Atr",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1Atr.html",tooltip="Average True Range (Wilder's smoothing)."];
+  Node14 -> Node1 [id="edge13_Node000001_Node000014",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">bollinger</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node14 [id="Node000014",label="quant::BollingerBands",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1BollingerBands.html",tooltip="Bollinger Bands: middle = SMA, upper/lower = middle +/- k * sigma."];
+  Node15 -> Node1 [id="edge14_Node000001_Node000015",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">rolling_variance</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node15 [id="Node000015",label="quant::RollingVariance",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1RollingVariance.html",tooltip="One-pass rolling variance over the last window closes (population)."];
+  Node16 -> Node1 [id="edge15_Node000001_Node000016",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">rolling_stddev</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node16 [id="Node000016",label="quant::RollingStdDev",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1RollingStdDev.html",tooltip="One-pass rolling standard deviation over the last window closes."];
+  Node17 -> Node1 [id="edge16_Node000001_Node000017",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">hist_vol</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node17 [id="Node000017",label="quant::HistoricalVolatility",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1HistoricalVolatility.html",tooltip="Annualized historical volatility of log returns over the last period bars."];
+  Node18 -> Node1 [id="edge17_Node000001_Node000018",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">obv</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node18 [id="Node000018",label="quant::Obv",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1Obv.html",tooltip="On-Balance Volume: cumulative signed volume by up/down closes."];
+  Node19 -> Node1 [id="edge18_Node000001_Node000019",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">vwap</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node19 [id="Node000019",label="quant::Vwap",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1Vwap.html",tooltip="Volume-Weighted Average Price (cumulative)."];
+  Node20 -> Node1 [id="edge19_Node000001_Node000020",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">simple_returns</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node20 [id="Node000020",label="quant::SimpleReturns",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1SimpleReturns.html",tooltip="Simple (arithmetic) period return: (close - prev_close) / prev_close."];
+  Node21 -> Node1 [id="edge20_Node000001_Node000021",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=<<TABLE CELLBORDER="0" BORDER="0"><TR><TD VALIGN="top" ALIGN="LEFT" CELLPADDING="1" CELLSPACING="0">log_returns</TD></TR>
+</TABLE>> ,fontcolor="grey" ];
+  Node21 [id="Node000021",label="quant::LogReturns",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classquant_1_1LogReturns.html",tooltip="Logarithmic return: ln(close / prev_close)."];
+}

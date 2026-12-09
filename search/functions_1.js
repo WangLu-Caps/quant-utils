@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['main_0',['main',['../main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main.cpp']]]
+  ['back_0',['back',['../classquant_1_1RingBuffer.html#a122fcaef4ee6468bc053b9bbbd7c2e90',1,'quant::RingBuffer']]],
+  ['bollingerbands_1',['BollingerBands',['../classquant_1_1BollingerBands.html#a8637c85f06b1df42049214c5526f8f7f',1,'quant::BollingerBands']]]
 ];

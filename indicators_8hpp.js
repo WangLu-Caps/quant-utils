@@ -1,0 +1,26 @@
+var indicators_8hpp =
+[
+    [ "quant::Sma", "classquant_1_1Sma.html", "classquant_1_1Sma" ],
+    [ "quant::Ema", "classquant_1_1Ema.html", "classquant_1_1Ema" ],
+    [ "quant::Wma", "classquant_1_1Wma.html", "classquant_1_1Wma" ],
+    [ "quant::Rsi", "classquant_1_1Rsi.html", "classquant_1_1Rsi" ],
+    [ "quant::Macd", "classquant_1_1Macd.html", "classquant_1_1Macd" ],
+    [ "quant::Macd::Result", "structquant_1_1Macd_1_1Result.html", "structquant_1_1Macd_1_1Result" ],
+    [ "quant::StochasticOscillator", "classquant_1_1StochasticOscillator.html", "classquant_1_1StochasticOscillator" ],
+    [ "quant::StochasticOscillator::Result", "structquant_1_1StochasticOscillator_1_1Result.html", "structquant_1_1StochasticOscillator_1_1Result" ],
+    [ "quant::Roc", "classquant_1_1Roc.html", "classquant_1_1Roc" ],
+    [ "quant::Momentum", "classquant_1_1Momentum.html", "classquant_1_1Momentum" ],
+    [ "quant::WilliamsR", "classquant_1_1WilliamsR.html", "classquant_1_1WilliamsR" ],
+    [ "quant::Cci", "classquant_1_1Cci.html", "classquant_1_1Cci" ],
+    [ "quant::TrueRange", "classquant_1_1TrueRange.html", "classquant_1_1TrueRange" ],
+    [ "quant::Atr", "classquant_1_1Atr.html", "classquant_1_1Atr" ],
+    [ "quant::BollingerBands", "classquant_1_1BollingerBands.html", "classquant_1_1BollingerBands" ],
+    [ "quant::BollingerBands::Result", "structquant_1_1BollingerBands_1_1Result.html", "structquant_1_1BollingerBands_1_1Result" ],
+    [ "quant::RollingVariance", "classquant_1_1RollingVariance.html", "classquant_1_1RollingVariance" ],
+    [ "quant::RollingStdDev", "classquant_1_1RollingStdDev.html", "classquant_1_1RollingStdDev" ],
+    [ "quant::HistoricalVolatility", "classquant_1_1HistoricalVolatility.html", "classquant_1_1HistoricalVolatility" ],
+    [ "quant::Obv", "classquant_1_1Obv.html", "classquant_1_1Obv" ],
+    [ "quant::Vwap", "classquant_1_1Vwap.html", "classquant_1_1Vwap" ],
+    [ "quant::SimpleReturns", "classquant_1_1SimpleReturns.html", "classquant_1_1SimpleReturns" ],
+    [ "quant::LogReturns", "classquant_1_1LogReturns.html", "classquant_1_1LogReturns" ]
+];

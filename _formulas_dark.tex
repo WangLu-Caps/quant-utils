@@ -1,10 +1,12 @@
 \documentclass{article}
+\usepackage{iftex}
 \usepackage{ifthen}
 \usepackage{epsfig}
 \usepackage[utf8]{inputenc}
 \usepackage{xcolor}
 \color{white}
 \pagecolor{black}
+\ifPDFTeX
 \usepackage{newunicodechar}
   \makeatletter
     \def\doxynewunicodechar#1#2{%
@@ -25,19 +27,25 @@
   \doxynewunicodechar{²}{${}^{2}$}% Superscript two
   \doxynewunicodechar{³}{${}^{3}$}% Superscript three
 
+\fi
 \pagestyle{empty}
 \begin{document}
-$i$
+$\alpha = 2/(n+1)$
 \pagebreak
 
-$\text{prices}[i-\text{window}+1 \ldots i]$
+$M_2$
 \pagebreak
 
-$r_i = \frac{\text{prices}[i] - \text{prices}[i-1]}
-{\text{prices}[i-1]}$
+$E[x^2]-E[x]^2$
 \pagebreak
 
-$i = 1 \ldots n-1$
+$\sigma^2 = E[x^2] - E[x]^2$
+\pagebreak
+
+$\sigma^2 = M_2 / n$
+\pagebreak
+
+$s^2 = M_2 / (n-1)$
 \pagebreak
 
 \end{document}
