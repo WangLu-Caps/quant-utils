@@ -27,6 +27,9 @@ jobs:
         working-directory: build
         run: ctest --output-on-failure
 
+      - name: Run demo
+        run: ./build/quant_cli 50
+
       - name: Run benchmark
         run: ./build/benchmark/bench_indicators
 

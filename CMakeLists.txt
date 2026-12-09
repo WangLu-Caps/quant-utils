@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(quant_utils VERSION 0.1.0 LANGUAGES CXX)
+project(quant_utils VERSION 0.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,9 +11,12 @@ include(CTest)
 option(BUILD_BENCHMARK "Build the benchmark targets" ON)
 
 # ---------------------------------------------------------------------------
-# Core library: quant
+# Domain library: indicators + engine. Contains no adapters (ADR-0002).
 # ---------------------------------------------------------------------------
-add_library(quant src/indicators.cpp)
+add_library(quant
+    src/indicators.cpp
+    src/engine.cpp
+)
 target_include_directories(quant PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 if(MSVC)
@@ -23,10 +26,33 @@ else()
 endif()
 
 # ---------------------------------------------------------------------------
-# Demo executable
+# Architecture check (ADR-0002): the domain library must not depend on
+# adapters. Runs on every build of the CLI executable.
 # ---------------------------------------------------------------------------
-add_executable(quant_demo apps/main.cpp)
-target_link_libraries(quant_demo PRIVATE quant)
+set(DOMAIN_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/indicators.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine.cpp
+)
+add_custom_target(check-architecture
+    COMMAND ${CMAKE_COMMAND}
+        "-DSOURCES=${DOMAIN_SOURCES}"
+        "-DFORBIDDEN=simulated_feed.hpp;console_sink.hpp"
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/check_no_adapter_dep.cmake
+    COMMENT "Verifying the domain does not depend on adapters (ADR-0002)"
+    VERBATIM
+)
+
+# ---------------------------------------------------------------------------
+# CLI executable: adapters + composition root. The only place where concrete
+# adapters are named.
+# ---------------------------------------------------------------------------
+add_executable(quant_cli
+    apps/main.cpp
+    src/simulated_feed.cpp
+    src/console_sink.cpp
+)
+target_link_libraries(quant_cli PRIVATE quant)
+add_dependencies(quant_cli check-architecture)
 
 # ---------------------------------------------------------------------------
 # Unit tests (GoogleTest)
@@ -38,7 +64,6 @@ if(BUILD_TESTING)
         GIT_REPOSITORY https://github.com/google/googletest.git
         GIT_TAG        v1.14.0
     )
-    # Avoid runtime mismatch on MSVC between /MT and /MD builds.
     set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
     FetchContent_MakeAvailable(googletest)
     add_subdirectory(tests)
@@ -54,7 +79,6 @@ if(BUILD_BENCHMARK)
         GIT_REPOSITORY https://github.com/google/benchmark.git
         GIT_TAG        v1.8.3
     )
-    # Do not build google/benchmark's own tests.
     set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
     FetchContent_MakeAvailable(googlebenchmark)
     add_subdirectory(benchmark)

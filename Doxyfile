@@ -2,8 +2,8 @@
 # Generate HTML documentation from the public headers and sources.
 
 PROJECT_NAME           = "quant-utils"
-PROJECT_BRIEF          = "Small C++ library of quantitative-finance indicators (SMA, daily returns)"
-PROJECT_NUMBER         = 0.1.0
+PROJECT_BRIEF          = "Streaming technical-indicator engine (20 indicators, one-pass variance) for quant analysis and algo trading"
+PROJECT_NUMBER         = 0.2.0
 OUTPUT_DIRECTORY       = docs
 
 INPUT                  = include src apps

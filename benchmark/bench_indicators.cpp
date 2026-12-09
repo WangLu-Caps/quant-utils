@@ -1,46 +1,97 @@
+#include "quant/engine.hpp"
 #include "quant/indicators.hpp"
+#include "quant/welford.hpp"
 
 #include <benchmark/benchmark.h>
 
 #include <cstddef>
-#include <random>
+#include <cstdint>
 #include <vector>
 
 namespace {
 
-std::vector<double> make_prices(std::size_t n) {
-    std::mt19937 rng(42);
-    std::uniform_real_distribution<double> dist(1.0, 1000.0);
-    std::vector<double> prices(n);
-    for (double& p : prices) {
-        p = dist(rng);
-    }
-    return prices;
+quant::Bar make_bar(double price, std::int64_t volume) {
+    quant::Bar b;
+    b.timestamp = 0;
+    b.open = price;
+    b.high = price * 1.01;
+    b.low = price * 0.99;
+    b.close = price;
+    b.volume = volume;
+    return b;
 }
 
-static void BM_SimpleMovingAverage(benchmark::State& state) {
-    const std::vector<double> prices = make_prices(state.range(0));
-    for (auto _ : state) {
-        benchmark::DoNotOptimize(quant::simple_moving_average(prices, 20));
+std::vector<quant::Bar> make_bars(std::size_t n) {
+    std::vector<quant::Bar> bars;
+    bars.reserve(n);
+    double price = 100.0;
+    for (std::size_t i = 0; i < n; ++i) {
+        price *= 1.0 + 0.001 * ((i % 2 == 0) ? 1.0 : -1.0);
+        bars.push_back(make_bar(price, 1000));
     }
-    state.SetComplexityN(state.range(0));
+    return bars;
 }
-BENCHMARK(BM_SimpleMovingAverage)
-    ->RangeMultiplier(10)
-    ->Range(1 << 10, 1 << 20)
-    ->Complexity();
 
-static void BM_DailyReturns(benchmark::State& state) {
-    const std::vector<double> prices = make_prices(state.range(0));
+// The whole engine: 20 indicators updated in one pass per bar.
+static void BM_Engine(benchmark::State& state) {
+    const auto bars = make_bars(static_cast<std::size_t>(state.range(0)));
     for (auto _ : state) {
-        benchmark::DoNotOptimize(quant::daily_returns(prices));
+        quant::IndicatorEngine engine;
+        for (const auto& b : bars) {
+            engine.on_bar(b);
+        }
+        benchmark::DoNotOptimize(engine.sma.value());
     }
+    state.SetItemsProcessed(static_cast<std::int64_t>(state.iterations()) *
+                            static_cast<std::int64_t>(bars.size()));
     state.SetComplexityN(state.range(0));
 }
-BENCHMARK(BM_DailyReturns)
-    ->RangeMultiplier(10)
-    ->Range(1 << 10, 1 << 20)
-    ->Complexity();
+BENCHMARK(BM_Engine)->Range(1 << 10, 1 << 18)->Complexity();
+
+static void BM_Sma(benchmark::State& state) {
+    const auto bars = make_bars(static_cast<std::size_t>(state.range(0)));
+    for (auto _ : state) {
+        quant::Sma sma(20);
+        for (const auto& b : bars) {
+            sma.push(b);
+        }
+        benchmark::DoNotOptimize(sma.value());
+    }
+    state.SetItemsProcessed(static_cast<std::int64_t>(state.iterations()) *
+                            static_cast<std::int64_t>(bars.size()));
+    state.SetComplexityN(state.range(0));
+}
+BENCHMARK(BM_Sma)->Range(1 << 10, 1 << 18)->Complexity();
+
+static void BM_RollingVariance(benchmark::State& state) {
+    const auto bars = make_bars(static_cast<std::size_t>(state.range(0)));
+    for (auto _ : state) {
+        quant::RollingVariance rv(20);
+        for (const auto& b : bars) {
+            rv.push(b);
+        }
+        benchmark::DoNotOptimize(rv.value());
+    }
+    state.SetItemsProcessed(static_cast<std::int64_t>(state.iterations()) *
+                            static_cast<std::int64_t>(bars.size()));
+    state.SetComplexityN(state.range(0));
+}
+BENCHMARK(BM_RollingVariance)->Range(1 << 10, 1 << 18)->Complexity();
+
+static void BM_WelfordRunning(benchmark::State& state) {
+    const auto bars = make_bars(static_cast<std::size_t>(state.range(0)));
+    for (auto _ : state) {
+        quant::WelfordRunningStats w;
+        for (const auto& b : bars) {
+            w.push(b.close);
+        }
+        benchmark::DoNotOptimize(w.population_variance());
+    }
+    state.SetItemsProcessed(static_cast<std::int64_t>(state.iterations()) *
+                            static_cast<std::int64_t>(bars.size()));
+    state.SetComplexityN(state.range(0));
+}
+BENCHMARK(BM_WelfordRunning)->Range(1 << 10, 1 << 18)->Complexity();
 
 } // namespace
 
