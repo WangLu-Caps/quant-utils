@@ -94,6 +94,11 @@ to `main`:
 
 [Project documentation](https://WangLu-Caps.github.io/quant-utils/)
 
+A rendered indicator chart (close price + SMA + Bollinger Bands) is also
+published:
+
+[Indicator visualization](https://WangLu-Caps.github.io/quant-utils/chart.html)
+
 Generate it locally with:
 
 ```bash

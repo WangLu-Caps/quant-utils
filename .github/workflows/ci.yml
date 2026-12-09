@@ -47,6 +47,9 @@ jobs:
       - name: Generate documentation
         run: doxygen Doxyfile
 
+      - name: Copy visualization into the site
+        run: cp docs/chart.html docs/html/chart.html
+
       - name: Publish to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
